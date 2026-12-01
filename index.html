@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity 速查表 — 桌面端 &amp; CLI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #fafafa;
+      color: #18181b;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+  <main class="max-w-3xl w-full mx-auto px-5 py-16 sm:py-24">
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-zinc-100 border border-zinc-200 rounded text-xs mono text-zinc-700 mb-3">
+        Google Antigravity Cheat Sheets
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 m-0">Antigravity 速查表导航</h1>
+      <p class="text-sm text-zinc-500 mt-2 m-0">支持实时搜索、NEW 筛选、Ctrl+P 横向三栏打印，以及页面内零代码持续更新导出。</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a href="/desktop" class="group block p-5 bg-white border border-zinc-200 rounded-md hover:border-zinc-900 transition-colors no-underline">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-zinc-900 text-white text-xs font-bold mono">A</span>
+          <span class="mono text-xs text-zinc-500 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded">v2.36.0 · IDE v2.8.0</span>
+        </div>
+        <h2 class="text-base font-semibold text-zinc-900 group-hover:underline m-0">Antigravity 桌面端速查表 →</h2>
+        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed m-0">涵盖 Antigravity App 与 IDE 快捷键（双平台切换）、斜杠命令、Overview 面板、Rules/Skills 与 MCP/Hooks 配置。</p>
+      </a>
+
+      <a href="/cli" class="group block p-5 bg-white border border-zinc-200 rounded-md hover:border-zinc-900 transition-colors no-underline">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex items-center justify-center px-1.5 h-6 rounded bg-zinc-900 text-white text-xs font-bold mono">&gt;_</span>
+          <span class="mono text-xs text-zinc-500 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded">v1.5.16 · agy</span>
+        </div>
+        <h2 class="text-base font-semibold text-zinc-900 group-hover:underline m-0">Antigravity CLI (agy) 速查表 →</h2>
+        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed m-0">涵盖 TUI 终端快捷键、斜杠命令、无头模式与启动参数、settings.json 键值、环境变量及 ACP 协议。</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="max-w-3xl w-full mx-auto px-5 py-6 border-t border-zinc-200 text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-2">
+    <span>路由：<code class="mono text-zinc-600">/desktop</code> · <code class="mono text-zinc-600">/cli</code></span>
+    <div class="flex gap-3">
+      <a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-zinc-900 underline">官方文档</a>
+      <a href="https://antigravity.google/releases" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-zinc-900 underline">Releases</a>
+    </div>
+  </footer>
+</body>
+</html>

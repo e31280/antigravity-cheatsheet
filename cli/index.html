@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity CLI (agy) 速查表 — 持续更新版</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-page: #fafafa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #18181b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, kbd, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--ink);
+      background: #f4f4f5;
+      border: 1px solid #d4d4d8;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .cmd-chip {
+      display: inline-block;
+      max-width: 100%;
+      padding: 1px 5px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+    .badge-new {
+      display: inline-block;
+      padding: 0 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 15px;
+      color: #ffffff;
+      background: #18181b;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .badge-ver {
+      display: inline-block;
+      padding: 0 4px;
+      font-size: 10px;
+      line-height: 15px;
+      color: var(--ink-secondary);
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1120px) {
+      .masonry-grid { column-count: 3; }
+    }
+    .cheat-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4.5px 10px;
+      border-top: 1px dashed #f0f0f2;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .item-row:first-child {
+      border-top: none;
+    }
+    .item-row:hover {
+      background-color: #f8f8f9;
+    }
+    .item-left {
+      flex: 0 0 auto;
+      max-width: 52%;
+      min-width: 0;
+    }
+    .item-right {
+      flex: 1 1 auto;
+      text-align: right;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    @media print {
+      @page { margin: 8mm; size: landscape; }
+      body { background: #ffffff; font-size: 10.5px; line-height: 1.3; }
+      .no-print { display: none !important; }
+      .print-compact-header { padding: 4px 0 6px 0 !important; border-bottom: 1px solid #d4d4d8 !important; }
+      .masonry-grid { column-count: 3 !important; column-gap: 8px !important; }
+      .cheat-card { margin-bottom: 8px !important; border-color: #d4d4d8 !important; border-radius: 4px !important; }
+      .item-row { padding: 2.5px 7px !important; }
+      .item-right { font-size: 10px !important; }
+      kbd, .cmd-chip { font-size: 9.5px !important; padding: 0 3px !important; border-bottom-width: 1px !important; }
+      a { text-decoration: none !important; color: inherit !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       只需更新此 JSON 数据块即可维护整页内容（或通过页面右上角「更新维护」可视化编辑并导出单文件 HTML）
+       ===================================================================== -->
+  <script type="application/json" id="default-cheatsheet-data">
+{
+  "surface": "cli",
+  "title": "Antigravity CLI (agy) 速查表",
+  "subtitle": "终端交互快捷键、TUI 斜杠命令、命令行参数、settings.json 配置键与多代理工作流",
+  "version": "v1.5.16",
+  "secondaryVersion": "agy CLI",
+  "updatedAt": "2026-11-24",
+  "officialUrl": "https://antigravity.google/docs/cli/reference/",
+  "releasesUrl": "https://github.com/google-antigravity/antigravity-cli/releases",
+  "changelogArchiveUrl": "https://www.gradually.ai/en/changelogs/antigravity/",
+  "recentUpdates": [
+    {
+      "version": "v1.5.16",
+      "date": "2026-11-24",
+      "text": "新增 -r / --resume 作为 --conversation 的命令行恢复别名；多步任务在状态栏下方展示实时步骤清单（N/M steps）",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.16",
+      "date": "2026-11-24",
+      "text": "自动发现 ~/.agents/skills 全局技能（~/.gemini 同名优先）；Auto 模式允许在版本控制仓库内免确认编辑工作区外文件",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.15",
+      "date": "2026-11-23",
+      "text": "/context 新增自动压缩阈值行并扩展 AGY_CLI_AUTO_COMPACT_OVERRIDE（支持 700000、800K、0.5M 或 80%）",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.15",
+      "date": "2026-11-23",
+      "text": "本地对话默认无限保存在 ~/.gemini/antigravity-cli/conversations（取消 500 条裁剪）；Orchestrator 默认力度改为 high",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.14",
+      "date": "2026-11-21",
+      "text": "新增 /thinking [on|off] 实时流式展开思考过程；/swarm board 增加任务总进度概览；--remote-agent 支持 plan 模式",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.14",
+      "date": "2026-11-21",
+      "text": "/model 中 Orchestrator 支持按 Tab / ←→ 分别配置 Planner 与 Executor 模型及各自思考力度（保存于 orchestrator 键）",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.13",
+      "date": "2026-11-19",
+      "text": "AGY_ADC_AUTH 与企业网关支持 Gemini 4 Neon；全屏 altscreen 模式与产物查看器支持按列拖拽复制 Markdown 表格",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.12",
+      "date": "2026-11-19",
+      "text": "Remote Control 浏览器视图支持并排/上下分屏；全屏模式新增向上滚动位置指示器；含大目录的 /fork 零拷贝秒级完成",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    },
+    {
+      "version": "v1.5.11",
+      "date": "2026-11-18",
+      "text": "agy plugin validate 支持直接校验本地目录、.zip 压缩包或 GitHub 仓库 URL；Vim 模式支持原生 u 单步撤销",
+      "url": "https://www.gradually.ai/en/changelogs/antigravity/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tui-shortcuts",
+      "title": "键盘快捷键 (TUI 终端交互)",
+      "docUrl": "https://antigravity.google/docs/cli/reference/",
+      "groups": [
+        {
+          "name": "全局控制与模式切换 (受保护核心键)",
+          "items": [
+            { "keys": "Ctrl + C", "copy": "Ctrl+C", "desc": "中断当前代理生成轮次；空闲时连按两次退出 CLI" },
+            { "keys": "Ctrl + D", "copy": "Ctrl+D", "desc": "退出 CLI 会话（输入框非空时为向后删除字符）" },
+            { "keys": "Ctrl + L", "copy": "Ctrl+L", "desc": "刷新并清空终端视觉缓冲区（cli.clear_screen）" },
+            { "keys": "Esc", "copy": "Esc", "desc": "关闭活动面板、中止发送前检查或停止流式输出" },
+            { "keys": "Shift + Tab", "copy": "Shift+Tab", "desc": "循环切换模式：default → accept-edits → auto → plan" }
+          ]
+        },
+        {
+          "name": "输入框编辑与审查交互",
+          "items": [
+            { "keys": "Shift + Enter / Ctrl + J", "copy": "Ctrl+J", "desc": "在输入框内插入换行而不提交（prompt.insert_newline）" },
+            { "keys": "Ctrl + G", "copy": "Ctrl+G", "desc": "用外部编辑器（$EDITOR/vim）编写提示；命令审批时全屏改命令" },
+            { "keys": "Ctrl + O", "copy": "Ctrl+O", "desc": "展开/折叠工具轨迹与思考详情（全屏模式亦支持鼠标点击展开）", "isNew": true, "ver": "v1.5.8" },
+            { "keys": "Ctrl + R", "copy": "Ctrl+R", "desc": "打开 Artifact Review 产物审查面板（内按 Shift+A 全部批准）" },
+            { "keys": "Ctrl + V", "copy": "Ctrl+V", "desc": "粘贴剪贴板图片媒体或文本块至提示词" },
+            { "keys": "F5", "copy": "F5", "desc": "启动或停止语音听写（voice.start_dictation）" },
+            { "keys": "Alt + M", "copy": "Alt+M", "desc": "单次反转运行中消息发送策略（排队 vs 立即插入当前轮）" },
+            { "keys": "Ctrl + _ / Ctrl + Shift + Z", "copy": "Ctrl+_", "desc": "撤销上一步输入编辑 / 重做输入操作" }
+          ]
+        },
+        {
+          "name": "子代理审批、Swarm 看板与滚动浏览",
+          "items": [
+            { "keys": "Alt + J", "copy": "Alt+J", "desc": "瞬移跳转至下一个等待人工审批确认的子代理详情页" },
+            { "keys": "Ctrl + K", "copy": "Ctrl+K", "desc": "无需切换面板，一键快速批准状态栏提示的子代理待办操作" },
+            { "keys": "Alt + S / Alt + X", "copy": "Alt+S", "desc": "全屏打开实时 /swarm board 看板 / 关闭已完成 Swarm 状态行", "isNew": true, "ver": "v1.5.5" },
+            { "keys": "y / n", "copy": "y", "desc": "在权限确认提示中批准（confirm.yes）或拒绝（confirm.no）" },
+            { "keys": "↑ / ↓ (或 k / j)", "copy": "j / k", "desc": "在 /changelog、/context、/diff 等阅读面板逐行上下滚动" },
+            { "keys": "PgUp / PgDn · Ctrl + U / D", "copy": "Ctrl+U / Ctrl+D", "desc": "整页翻页或半页滚动（亦支持 Shift + ↑ / ↓）" },
+            { "keys": "g / Shift + G", "copy": "g / G", "desc": "跳至阅读面板顶部 / 底部" }
+          ]
+        },
+        {
+          "name": "输入前缀快捷语法",
+          "items": [
+            { "cmd": "/ <command>", "copy": "/", "desc": "唤起斜杠命令与自定义技能自动补全菜单" },
+            { "cmd": "@ <path | subagent>", "copy": "@", "desc": "路径自动补全引用文件，或 @子代理名 直接发指令唤醒子代理" },
+            { "cmd": "! <shell-cmd>", "copy": "! ", "desc": "直接在宿主环境运行 Shell 命令" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slash-commands",
+      "title": "斜杠命令 (TUI / 菜单)",
+      "docUrl": "https://antigravity.google/docs/cli/reference/",
+      "groups": [
+        {
+          "name": "会话生命周期管理",
+          "items": [
+            { "cmd": "/clear (别名 /new)", "copy": "/clear", "desc": "清屏并重置当前对话上下文" },
+            { "cmd": "/resume (别名 /switch)", "copy": "/resume", "desc": "打开历史对话选择器（支持短 ID 前缀匹配；Tab 导桌面端会话）", "isNew": true, "ver": "v1.5.9" },
+            { "cmd": "/fork (别名 /branch)", "copy": "/fork", "desc": "克隆并行对话分支（大产物目录零拷贝共享，秒级完成）", "isNew": true, "ver": "v1.5.12" },
+            { "cmd": "/rewind (别名 /undo)", "copy": "/rewind", "desc": "将对话历史回退至早期某条消息节点" },
+            { "cmd": "/compact [message]", "copy": "/compact ", "desc": "将当前对话压缩为摘要检查点释放上下文，可附带下一步指令" },
+            { "cmd": "/rename <name>", "copy": "/rename ", "desc": "重命名当前对话线程标题" },
+            { "cmd": "/copy [n | btw]", "copy": "/copy", "desc": "复制最近回复、倒数第 n 条回复或最新 /btw 旁问结果" },
+            { "cmd": "/exit (别名 /quit)", "copy": "/exit", "desc": "关闭 TUI 会话并返回终端 Shell" }
+          ]
+        },
+        {
+          "name": "规划与多代理深度协同",
+          "items": [
+            { "cmd": "/plan [task]", "copy": "/plan ", "desc": "探索代码库、澄清需求并生成可审查的 Implementation Plan" },
+            { "cmd": "/grill-me [task]", "copy": "/grill-me ", "desc": "动手前每次一题访谈澄清架构细节（附推荐选项）" },
+            { "cmd": "/goal <objective>", "copy": "/goal ", "desc": "无中断自主执行直至目标验证达成" },
+            { "cmd": "/boost <task>", "copy": "/boost ", "desc": "多代理深度推理循环攻克疑难 Bug 与算法（付费套餐）" },
+            { "cmd": "/swarm <task> · /swarm board", "copy": "/swarm ", "desc": "多 Worker + 验证器共享留言板并行协作 · 打开实时看板", "isNew": true, "ver": "v1.5.5" },
+            { "cmd": "/teamwork <task>", "copy": "/teamwork ", "desc": "多角色工程团队与里程碑审计（适用大型迁移重构，付费套餐）" },
+            { "cmd": "/run-workflow", "copy": "/run-workflow", "desc": "使用 CLI 内置 Python 并行或分阶段编排大批量子代理", "isNew": true, "ver": "v1.5.9" }
+          ]
+        },
+        {
+          "name": "代码检索、审查与后台工具",
+          "items": [
+            { "cmd": "/codesearch <q> (/cs)", "copy": "/codesearch ", "desc": "在工作区内交互式检索代码并回车定位打开文件行" },
+            { "cmd": "/diff · /artifact", "copy": "/diff", "desc": "交互式查看工作区/提交/轮次差异 · 打开产物审查面板" },
+            { "cmd": "/context", "copy": "/context", "desc": "可视化上下文窗口占用及自动压缩阈值配置状态", "isNew": true, "ver": "v1.5.15" },
+            { "cmd": "/agents · /tasks", "copy": "/agents", "desc": "切换自定义代理并监控子代理 · 查看或终止后台 Shell 进程" },
+            { "cmd": "/browser <task>", "copy": "/browser ", "desc": "委派 Chrome 浏览器子代理做 UI 验证并录制 .mp4 回放", "isNew": true, "ver": "v1.5.9" },
+            { "cmd": "/schedule <when> <task>", "copy": "/schedule ", "desc": "设置单次倒计时或周期性 Cron 唤醒指令" },
+            { "cmd": "/btw <query>", "copy": "/btw ", "desc": "后台只读分支旁问，不打断当前主对话上下文" },
+            { "cmd": "/voice [live | dictate]", "copy": "/voice ", "desc": "实时语音双向对话或语音听写输入（/record 固定为听写）" },
+            { "cmd": "/add-dir <path> · /open <p>", "copy": "/add-dir ", "desc": "追加活动工作区目录 · 在系统默认编辑器中打开文件" }
+          ]
+        },
+        {
+          "name": "配置、定制、配额与日志",
+          "items": [
+            { "cmd": "/config (/settings)", "copy": "/config", "desc": "打开交互式设置面板（↑↓ 导航，←→ 切换选项，自动落盘）" },
+            { "cmd": "/model [model] [prompt]", "copy": "/model", "desc": "切换默认模型与 Orchestrator 双角色，或单次指定模型执行", "isNew": true, "ver": "v1.5.14" },
+            { "cmd": "/effort [level] · /thinking", "copy": "/thinking on", "desc": "设置推理力度（low~max） · 实时流式展开完整思考过程", "isNew": true, "ver": "v1.5.14" },
+            { "cmd": "/permissions · /keybindings", "copy": "/permissions", "desc": "交互式工具权限规则面板 · 在外部编辑器修改快捷键映射" },
+            { "cmd": "/skills [reload] · /plugin", "copy": "/skills reload", "desc": "浏览或热重载本地/全局技能 · 交互式插件安装与管理" },
+            { "cmd": "/mcp · /hooks · /learn", "copy": "/mcp", "desc": "MCP 连接状态与重载 · 查看脚本 Hooks · 沉淀会话规则/技能" },
+            { "cmd": "/statusline · /title", "copy": "/statusline", "desc": "自定义状态栏脚本开关 · 切换终端窗口动态标题" },
+            { "cmd": "/usage (/quota) · /credits", "copy": "/usage", "desc": "查看当前模型配额使用进度 · 查看 AI 积分余额" },
+            { "cmd": "/changelog · /antigravity-guide", "copy": "/changelog", "desc": "终端内查看版本更新日志 · 查询官方使用与配置文档" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cli-flags-subcommands",
+      "title": "CLI 命令、启动参数与子命令",
+      "docUrl": "https://antigravity.google/docs/cli/reference/",
+      "groups": [
+        {
+          "name": "核心启动与无头模式 (Headless / CI)",
+          "items": [
+            { "cmd": "agy", "copy": "agy", "desc": "在当前工作目录启动交互式 TUI 会话" },
+            { "cmd": "agy -i \"<prompt>\"", "copy": "agy -i \"\"", "desc": "执行初始提示词后保持交互式会话（--prompt-interactive）" },
+            { "cmd": "agy -p \"<prompt>\"", "copy": "agy -p \"\"", "desc": "无头非交互模式执行单轮提示并打印输出（--print，支持管道）" },
+            { "cmd": "agy -c (--continue)", "copy": "agy -c", "desc": "恢复当前目录最近一次对话" },
+            { "cmd": "agy -r <id> (--resume)", "copy": "agy -r ", "desc": "按会话 ID 恢复指定对话（--conversation 快捷别名）", "isNew": true, "ver": "v1.5.16" },
+            { "cmd": "agy -p \"/changelog\"", "copy": "agy -p \"/changelog\"", "desc": "无头直接输出本地/最新 CLI 版本更新日志（不消耗模型配额）" }
+          ]
+        },
+        {
+          "name": "关键命令行参数 (Flags)",
+          "items": [
+            { "cmd": "--mode <auto | accept-edits | plan>", "copy": "--mode auto", "desc": "指定当前会话模式（v1.5.7+ 未保存时默认启动 auto 模式）", "isNew": true, "ver": "v1.5.7" },
+            { "cmd": "--model <name> · --effort <lvl>", "copy": "--model ", "desc": "指定会话模型（见 agy models）与思考力度（low~max）" },
+            { "cmd": "--agent <name> · --add-dir <p>", "copy": "--agent ", "desc": "指定自定义主代理 · 添加额外工作区目录（可重复传入）" },
+            { "cmd": "--output-format <fmt>", "copy": "--output-format json", "desc": "无头输出格式：text（默认）、json、stream-json" },
+            { "cmd": "--input-format <fmt>", "copy": "--input-format stream-json", "desc": "无头输入格式：text（默认）或 stream-json" },
+            { "cmd": "--json-schema <schema>", "copy": "--json-schema ", "desc": "传入 JSON Schema 字符串或文件路径强制结构化输出" },
+            { "cmd": "--print-timeout <dur>", "copy": "--print-timeout 5m", "desc": "无头模式超时上限（默认 0s 等待轮次完成）" },
+            { "cmd": "--sandbox", "copy": "--sandbox", "desc": "强制在 OS 终端沙盒隔离容器内运行命令" },
+            { "cmd": "--dangerously-skip-permissions", "copy": "--dangerously-skip-permissions", "desc": "自动批准所有工具权限请求而不弹窗提示 ⚠️" },
+            { "cmd": "--remote-control · --remote-agent", "copy": "--remote-control", "desc": "启动浏览器远程接管链接 · 在云端 Remote Agents 运行会话" },
+            { "cmd": "--project <id> · --new-project", "copy": "--project ", "desc": "关联指定项目 ID/名称，或为当前会话创建新项目" },
+            { "cmd": "--settings <file> · --log-file <f>", "copy": "--settings ", "desc": "加载指定 JSON 配置文件 · 覆盖 CLI 运行日志路径" }
+          ]
+        },
+        {
+          "name": "独立管理子命令 (agy <subcommand>)",
+          "items": [
+            { "cmd": "agy update · agy install", "copy": "agy update", "desc": "升级 CLI 至最新版本 · 配置系统 PATH 与 Shell 环境" },
+            { "cmd": "agy models · agy agents", "copy": "agy models", "desc": "列出所有可用模型标识 · 列出已发现的自定义代理" },
+            { "cmd": "agy conversations <cmd>", "copy": "agy conversations list", "desc": "管理本地保存会话：list / clean / compact" },
+            { "cmd": "agy mcp <cmd>", "copy": "agy mcp list", "desc": "命令行管理 MCP：add / remove / list / enable / disable" },
+            { "cmd": "agy plugin <cmd>", "copy": "agy plugin list", "desc": "管理插件：install / uninstall / list / validate / import", "isNew": true, "ver": "v1.5.11" },
+            { "cmd": "agy acp", "copy": "agy acp", "desc": "启动 Agent Client Protocol (ACP) 标准输入输出编辑器服务" },
+            { "cmd": "agy remote-control <cmd>", "copy": "agy remote-control status", "desc": "管理远程控制后台守护进程：start / status / stop" },
+            { "cmd": "agy mic-serve · agy changelog", "copy": "agy changelog", "desc": "将本机麦克风转发给远端 CLI 会话 · 终端打印更新日志" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-env",
+      "title": "配置文件、设置键与环境变量",
+      "docUrl": "https://antigravity.google/docs/settings/",
+      "groups": [
+        {
+          "name": "配置文件路径 (~/.gemini/ 体系)",
+          "items": [
+            { "cmd": "~/.gemini/antigravity-cli/settings.json", "copy": "~/.gemini/antigravity-cli/settings.json", "desc": "CLI 主设置（稀疏存储非默认值，权限 0600，支持官方 $schema）" },
+            { "cmd": "~/.gemini/antigravity-cli/keybindings.json", "copy": "~/.gemini/antigravity-cli/keybindings.json", "desc": "自定义快捷键映射（映射 [] 可禁用按键，删除文件恢复默认）" },
+            { "cmd": "~/.gemini/antigravity-cli/conversations/", "copy": "~/.gemini/antigravity-cli/conversations/", "desc": "本地对话历史目录（v1.5.15+ 默认无限量保留）", "isNew": true, "ver": "v1.5.15" },
+            { "cmd": "~/.gemini/config/mcp_config.json", "copy": "~/.gemini/config/mcp_config.json", "desc": "全局 MCP 配置（项目级位于 <workspace>/.agents/mcp_config.json）" },
+            { "cmd": "~/.gemini/config/hooks.json", "copy": "~/.gemini/config/hooks.json", "desc": "全局 Hooks 配置（项目级 .agents/hooks.json；settings.json 内不生效）" }
+          ]
+        },
+        {
+          "name": "核心 settings.json 配置键",
+          "items": [
+            { "cmd": "agentMode", "copy": "\"agentMode\": \"auto\"", "desc": "\"auto\"（默认）| \"\"（标准确认）| \"accept-edits\" | \"plan\"" },
+            { "cmd": "toolPermission", "copy": "\"toolPermission\": \"proceed-in-sandbox\"", "desc": "\"request-review\" | \"proceed-in-sandbox\" | \"strict\" | \"always-proceed\"" },
+            { "cmd": "altScreenMode · colorScheme", "copy": "\"altScreenMode\": \"always\"", "desc": "\"default\"|\"always\"|\"never\" · \"tokyo night\" / \"solarized\" 等主题" },
+            { "cmd": "verbosity · showThinking", "copy": "\"showThinking\": true", "desc": "\"high\"|\"medium\"|\"low\" 输出详略 · 实时流式展开模型思考", "isNew": true, "ver": "v1.5.14" },
+            { "cmd": "orchestrator", "copy": "\"orchestrator\": {}", "desc": "持久化保存 Planner 与 Executor 模型选择及各自 Effort", "isNew": true, "ver": "v1.5.14" },
+            { "cmd": "editorMode · vimInsertFirst", "copy": "\"editorMode\": \"vim\"", "desc": "\"default\" | \"vim\" 提示框模态编辑 · 是否默认进入 Insert 模式" },
+            { "cmd": "enableTerminalSandbox", "copy": "\"enableTerminalSandbox\": true", "desc": "开启 OS 级沙盒（macOS sandbox-exec / Linux namespaces）" },
+            { "cmd": "queuedMessages · historySize", "copy": "\"queuedMessages\": \"queue\"", "desc": "\"queue\" | \"send-immediately\" · 历史记录条数（默认 2000，-1 无限）" },
+            { "cmd": "permissions · statusLine", "copy": "\"permissions\": {\"allow\": [], \"ask\": [], \"deny\": []}", "desc": "allow/ask/deny 细粒度规则（如 command(git status)） · 状态栏脚本" }
+          ]
+        },
+        {
+          "name": "关键环境变量",
+          "items": [
+            { "cmd": "AGY_CLI_AUTO_COMPACT_OVERRIDE", "copy": "export AGY_CLI_AUTO_COMPACT_OVERRIDE=80%", "desc": "自定义自动压缩上下文阈值（支持 700000、800K、0.5M、80%）", "isNew": true, "ver": "v1.5.15" },
+            { "cmd": "GEMINI_API_KEY", "copy": "export GEMINI_API_KEY=", "desc": "配合 modelProvider:\"gemini\" 直连 API（支持 Gemini 4 Neon 等）", "isNew": true, "ver": "v1.5.12" },
+            { "cmd": "AGY_ADC_AUTH", "copy": "export AGY_ADC_AUTH=1", "desc": "使用 Google Cloud Application Default Credentials 登录认证", "isNew": true, "ver": "v1.5.13" },
+            { "cmd": "ANTIGRAVITY_DISABLE_EMBEDDED_RIPGREP", "copy": "export ANTIGRAVITY_DISABLE_EMBEDDED_RIPGREP=true", "desc": "设为 true 禁用内置 ripgrep 解压，改用系统 PATH 搜索", "isNew": true, "ver": "v1.5.5" },
+            { "cmd": "EDITOR", "copy": "export EDITOR=vim", "desc": "指定 Ctrl+G、/open 与 /keybindings 调用的默认外部编辑器" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rules-skills-hooks-acp",
+      "title": "规则、技能、子代理与 Hooks / ACP",
+      "docUrl": "https://antigravity.google/docs/skills/",
+      "groups": [
+        {
+          "name": "Rules 工作区与全局规则 (单文件 ≤24KB · 总预算 20K tokens)",
+          "items": [
+            { "cmd": "AGENTS.md / GEMINI.md", "copy": "AGENTS.md", "desc": "当前目录向上至仓库根目录逐级累加（无需 frontmatter，常驻生效）" },
+            { "cmd": ".agents/rules/*.md", "copy": ".agents/rules/", "desc": "模块化规则，YAML 必填 trigger: always_on | model_decision | glob" },
+            { "cmd": "~/.gemini/config/rules/*.md", "copy": "~/.gemini/config/rules/", "desc": "全局模块化规则（注：CLI 不支持 manual 规则的 @ 手动提及）" }
+          ]
+        },
+        {
+          "name": "Agent Skills (自动注册为 /<skill-name> 斜杠命令)",
+          "items": [
+            { "cmd": ".agents/skills/<name>/SKILL.md", "copy": ".agents/skills/", "desc": "项目级技能目录（运行中新增可执行 /skills reload 立即生效）" },
+            { "cmd": "~/.gemini/config/skills/", "copy": "~/.gemini/config/skills/", "desc": "与桌面端共享的全局技能（CLI 亦读取 ~/.gemini/antigravity-cli/skills/）" },
+            { "cmd": "~/.agents/skills/<name>/", "copy": "~/.agents/skills/", "desc": "跨工具通用 Agent Skills 自动发现（~/.gemini 同名优先）", "isNew": true, "ver": "v1.5.16" },
+            { "cmd": "agy plugin import <path>", "copy": "agy plugin import ", "desc": "自动转换并导入 Claude Code 插件的 skills 与 hooks.json", "isNew": true, "ver": "v1.5.6" }
+          ]
+        },
+        {
+          "name": "自定义子代理与 Lifecycle Hooks / ACP",
+          "items": [
+            { "cmd": ".agents/agents/<name>.md", "copy": ".agents/agents/", "desc": "YAML 定义 tools / model (inherit|flash|pro) / commandExecutionPolicy" },
+            { "cmd": "@<subagent-name> <message>", "copy": "@research ", "desc": "在提示词中绕过主代理直接向指定子代理发消息并自动唤醒" },
+            { "cmd": "PreToolUse · PostToolUse · Stop", "copy": "PreToolUse", "desc": "Hooks JSON stdin 含 hookEventName/cwd/toolCall.id 与防循环标记", "isNew": true, "ver": "v1.5.6" },
+            { "cmd": "agy acp (Agent Client Protocol)", "copy": "agy acp", "desc": "向 Zed / JetBrains 等编辑器提供 Auto 模式、上下文占用与子代理审批转发", "isNew": true, "ver": "v1.5.16" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- 顶部导航与工具栏 -->
+  <header class="border-b border-zinc-200 bg-white sticky top-0 z-30 print-compact-header">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center px-1.5 h-5 rounded bg-zinc-900 text-white text-[11px] font-bold mono">&gt;_</span>
+          <h1 id="page-title" class="text-[15px] sm:text-base font-semibold tracking-tight text-zinc-900 m-0">Antigravity CLI (agy) 速查表</h1>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-zinc-500">
+          <span id="version-pill" class="mono font-medium text-zinc-800 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded">v1.5.16</span>
+          <span id="secondary-version-pill" class="mono text-zinc-600 bg-zinc-50 border border-zinc-200 px-1.5 py-0.5 rounded">agy CLI</span>
+          <span>·</span>
+          <span>最后更新：<time id="updated-date">2026-11-24</time></span>
+          <span id="custom-dirty-indicator" class="hidden text-[11px] text-zinc-700 bg-zinc-100 border border-zinc-300 px-1.5 py-0.5 rounded">本地已修改</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <!-- 搜索框 -->
+        <div class="relative flex items-center">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="搜索命令、参数、快捷键、环境变量... ( / )"
+            aria-label="搜索 CLI 速查表"
+            class="w-52 sm:w-64 pl-2.5 pr-7 py-1 text-xs bg-zinc-50 border border-zinc-200 rounded-[5px] text-zinc-900 placeholder-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-500"
+          />
+          <button id="clear-search-btn" type="button" title="清空搜索" class="hidden absolute right-1.5 text-zinc-400 hover:text-zinc-700 text-xs px-1">✕</button>
+        </div>
+
+        <!-- NEW 筛选 -->
+        <button id="filter-new-btn" type="button" class="btn-ghost">
+          <span>仅看 NEW</span>
+          <span id="new-count-badge" class="mono text-[11px] opacity-75">(0)</span>
+        </button>
+
+        <!-- 更新维护面板按钮 -->
+        <button id="open-drawer-btn" type="button" class="btn-ghost" title="新增版本日志、添加条目或导出更新后的单文件 HTML">
+          <span>＋ 更新维护</span>
+        </button>
+
+        <a href="/desktop" class="btn-ghost" title="切换到 Antigravity 桌面端速查表">桌面端速查表 →</a>
+        <!-- 打印按钮 -->
+        <button id="print-btn" type="button" class="btn-ghost" title="Ctrl+P 打印多列速查表">
+          <span>打印</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3">
+    <!-- 最近更新横幅 -->
+    <section id="recent-updates-section" class="mb-3 bg-white border border-zinc-200 rounded-[6px] overflow-hidden">
+      <div class="px-3 py-2 bg-zinc-50/80 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-zinc-900">最近更新</span>
+          <div id="version-filter-bar" class="flex flex-wrap items-center gap-1 no-print"></div>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <a id="changelog-link" href="https://www.gradually.ai/en/changelogs/antigravity/" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-zinc-900 underline underline-offset-2 no-print">完整更新日志 ↗</a>
+          <button id="toggle-updates-btn" type="button" class="text-zinc-500 hover:text-zinc-900 text-xs no-print">收起 ▲</button>
+        </div>
+      </div>
+      <div id="recent-updates-body" class="px-3 py-2 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-1.5 text-xs"></div>
+    </section>
+
+    <!-- 搜索结果统计提示 -->
+    <div id="filter-status-bar" class="hidden mb-2.5 px-3 py-1.5 bg-zinc-100 border border-zinc-200 rounded text-xs text-zinc-700 flex items-center justify-between no-print">
+      <span id="filter-status-text"></span>
+      <button id="reset-filters-btn" type="button" class="underline hover:text-zinc-950 font-medium">重置筛选</button>
+    </div>
+
+    <!-- 多列紧凑速查卡片网格 -->
+    <div id="cards-container" class="masonry-grid"></div>
+
+    <!-- 底部速查摘要与参考来源 -->
+    <footer class="mt-3 pt-2.5 border-t border-zinc-200 text-[11.5px] text-zinc-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <strong class="text-zinc-700 font-medium">执行模式 (<kbd>Shift</kbd>+<kbd>Tab</kbd>)：</strong>
+        <span><code class="mono text-zinc-700">auto</code> 沙盒自动审批 (v1.5.7+ 默认) · <code class="mono text-zinc-700">default</code> 逐项确认 · <code class="mono text-zinc-700">accept-edits</code> 自动接受文件编辑 · <code class="mono text-zinc-700">plan</code> 只读规划</span>
+        <span class="mx-1.5 text-zinc-300">|</span>
+        <span>点击任意条目即可复制</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 underline underline-offset-2">CLI 官方参考</a>
+        <a href="https://antigravity.google/docs/cli/using/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 underline underline-offset-2">配置与技巧</a>
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 underline underline-offset-2">GitHub Releases</a>
+        <a href="https://www.gradually.ai/en/changelogs/antigravity/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 underline underline-offset-2">Changelog</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 持续更新维护侧边抽屉 (零代码可视化增补 + 导出独立 HTML / JSON) -->
+  <div id="update-drawer" class="hidden fixed inset-0 z-50 no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-backdrop" class="fixed inset-0 bg-black/25"></div>
+    <div class="fixed inset-y-0 right-0 w-full max-w-xl bg-white border-l border-zinc-200 shadow-xl flex flex-col">
+      <div class="px-4 py-3 border-b border-zinc-200 flex items-center justify-between">
+        <div>
+          <h2 id="drawer-title" class="text-sm font-semibold text-zinc-900 m-0">CLI 持续更新维护中心（数据驱动）</h2>
+          <p class="text-[11.5px] text-zinc-500 m-0 mt-0.5">只需维护数据即可更新 CLI 版本号、最近更新与命令速查项，并可一键导出最新单文件 HTML</p>
+        </div>
+        <button id="close-drawer-btn" type="button" class="btn-ghost px-2 py-1 text-xs">关闭 ✕</button>
+      </div>
+
+      <!-- 抽屉标签切换 -->
+      <div class="px-4 pt-2.5 border-b border-zinc-200 flex gap-2 bg-zinc-50/70">
+        <button type="button" data-tab="release" class="drawer-tab-btn px-3 py-1.5 text-xs font-medium border-b-2 border-zinc-900 text-zinc-900">1. 发布新版本</button>
+        <button type="button" data-tab="item" class="drawer-tab-btn px-3 py-1.5 text-xs font-medium border-b-2 border-transparent text-zinc-500 hover:text-zinc-800">2. 新增速查条目</button>
+        <button type="button" data-tab="json" class="drawer-tab-btn px-3 py-1.5 text-xs font-medium border-b-2 border-transparent text-zinc-500 hover:text-zinc-800">3. JSON 源码 / 导出 HTML</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
+        <!-- Tab 1: 发布新版本 -->
+        <div id="tab-panel-release" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="rel-version-input" class="block font-medium text-zinc-700 mb-1">最新 CLI 版本号</label>
+              <input id="rel-version-input" type="text" placeholder="例如 v1.5.17" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded mono text-xs focus:outline-none focus:border-zinc-700" />
+            </div>
+            <div>
+              <label for="rel-date-input" class="block font-medium text-zinc-700 mb-1">更新日期</label>
+              <input id="rel-date-input" type="date" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded mono text-xs focus:outline-none focus:border-zinc-700" />
+            </div>
+          </div>
+          <div>
+            <label for="rel-notes-input" class="block font-medium text-zinc-700 mb-1">本次更新要点（每行一条，也可直接粘贴 agy -p "/changelog" 条目）</label>
+            <textarea id="rel-notes-input" rows="5" placeholder="新增某命令行参数或斜杠命令&#10;优化 TUI 渲染与 ACP 协议兼容性" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded text-xs focus:outline-none focus:border-zinc-700"></textarea>
+          </div>
+          <div>
+            <label for="rel-url-input" class="block font-medium text-zinc-700 mb-1">关联 Release 链接（可选）</label>
+            <input id="rel-url-input" type="url" value="https://github.com/google-antigravity/antigravity-cli/releases" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded mono text-xs focus:outline-none focus:border-zinc-700" />
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span id="rel-form-error" class="text-xs text-red-600"></span>
+            <button id="submit-release-btn" type="button" class="px-3.5 py-1.5 bg-zinc-900 text-white rounded text-xs font-medium hover:bg-zinc-800 cursor-pointer">应用版本更新</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: 新增速查条目 -->
+        <div id="tab-panel-item" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="item-section-select" class="block font-medium text-zinc-700 mb-1">目标卡片分类</label>
+              <select id="item-section-select" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded bg-white text-xs focus:outline-none focus:border-zinc-700"></select>
+            </div>
+            <div>
+              <label for="item-group-select" class="block font-medium text-zinc-700 mb-1">所属子分组</label>
+              <select id="item-group-select" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded bg-white text-xs focus:outline-none focus:border-zinc-700"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="item-cmd-input" class="block font-medium text-zinc-700 mb-1">CLI 命令 / 参数 / 配置键</label>
+              <input id="item-cmd-input" type="text" placeholder="例如 /thinking [on|off] 或 --sandbox" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded mono text-xs focus:outline-none focus:border-zinc-700" />
+            </div>
+            <div>
+              <label for="item-keys-input" class="block font-medium text-zinc-700 mb-1">或者填写键盘快捷键（可选）</label>
+              <input id="item-keys-input" type="text" placeholder="例如 Ctrl + O 或 Alt + J" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded mono text-xs focus:outline-none focus:border-zinc-700" />
+            </div>
+          </div>
+          <div>
+            <label for="item-desc-input" class="block font-medium text-zinc-700 mb-1">功能说明</label>
+            <input id="item-desc-input" type="text" placeholder="简明描述该命令、参数或快捷键的作用" class="w-full px-2.5 py-1.5 border border-zinc-300 rounded text-xs focus:outline-none focus:border-zinc-700" />
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="item-new-checkbox" type="checkbox" checked class="rounded border-zinc-300" />
+              <span>标记为 <strong class="mono">NEW</strong></span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <label for="item-ver-input" class="text-zinc-600">版本角标：</label>
+              <input id="item-ver-input" type="text" placeholder="v1.5.17" class="w-24 px-2 py-1 border border-zinc-300 rounded mono text-xs" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span id="item-form-error" class="text-xs text-red-600"></span>
+            <button id="submit-item-btn" type="button" class="px-3.5 py-1.5 bg-zinc-900 text-white rounded text-xs font-medium hover:bg-zinc-800 cursor-pointer">添加至速查表</button>
+          </div>
+        </div>
+
+        <!-- Tab 3: JSON 源码编辑 / 导入导出单文件 HTML -->
+        <div id="tab-panel-json" class="hidden space-y-3">
+          <div class="p-2.5 bg-zinc-50 border border-zinc-200 rounded text-[11.5px] text-zinc-600 leading-relaxed">
+            <strong class="text-zinc-900">零代码持续维护工作流：</strong>可直接通过终端运行 <code class="mono">agy -p "/changelog"</code> 获取最新变更，在当前页面更新数据后点击<strong>「导出最新单文件 HTML」</strong>，即可生成包含最新数据的独立文件。
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="export-html-btn" type="button" class="px-3 py-1.5 bg-zinc-900 text-white rounded text-xs font-medium hover:bg-zinc-800 cursor-pointer">导出最新单文件 HTML</button>
+            <button id="export-json-btn" type="button" class="btn-ghost">导出 JSON 数据</button>
+            <label class="btn-ghost cursor-pointer">
+              <span>导入 JSON 文件</span>
+              <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="reset-default-btn" type="button" class="btn-ghost ml-auto text-zinc-600">恢复初始数据</button>
+          </div>
+          <div>
+            <textarea id="raw-json-textarea" rows="14" spellcheck="false" class="w-full p-2.5 border border-zinc-300 rounded mono text-[11px] leading-relaxed bg-zinc-50 focus:bg-white focus:outline-none focus:border-zinc-700"></textarea>
+            <div class="flex items-center justify-between mt-2">
+              <span id="json-error-msg" class="text-xs text-red-600"></span>
+              <button id="save-json-btn" type="button" class="btn-ghost font-medium">保存 JSON 更改</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部轻量复制提示 Toast -->
+  <div id="copy-toast" class="hidden fixed bottom-4 right-4 z-50 px-3 py-1.5 bg-zinc-900 text-white text-xs rounded shadow-md mono no-print"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'agy_cli_cheatsheet_data_v1';
+      var defaultDataEl = document.getElementById('default-cheatsheet-data');
+      var DEFAULT_DATA = JSON.parse(defaultDataEl.textContent);
+
+      function cloneObj(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadInitialData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.sections)) {
+              return { data: parsed, isCustom: true };
+            }
+          }
+        } catch (e) {}
+        return { data: cloneObj(DEFAULT_DATA), isCustom: false };
+      }
+
+      var init = loadInitialData();
+      var state = {
+        data: init.data,
+        isCustom: init.isCustom,
+        query: '',
+        onlyNew: false,
+        selectedVersion: 'all',
+        updatesExpanded: true,
+        resetConfirmPending: false
+      };
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('copy-toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 1800);
+      }
+
+      function copyText(text) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已复制: ' + text);
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('已复制: ' + text);
+        } catch (e) {
+          showToast('复制失败，请手动选择复制');
+        }
+      }
+
+      function persistData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderKeyExpr(expr) {
+        if (!expr) return '';
+        var segments = expr.split(/\s*(?:\/|·)\s*/);
+        var seps = expr.match(/\s*(?:\/|·)\s*/g) || [];
+        var out = '';
+        segments.forEach(function (seg, idx) {
+          var cleanSeg = seg.trim();
+          var subNote = '';
+          var parenMatch = cleanSeg.match(/^(.*?)(\s*\(.*\))$/);
+          if (parenMatch) {
+            cleanSeg = parenMatch[1].trim();
+            subNote = '<span class="text-zinc-400 text-[11px] ml-0.5">' + escapeHtml(parenMatch[2].trim()) + '</span>';
+          }
+          var keys = cleanSeg.split(/\s*\+\s*/);
+          out += '<span class="inline-flex items-center whitespace-nowrap">' + keys.map(function (k) {
+            return '<kbd>' + escapeHtml(k) + '</kbd>';
+          }).join('<span class="text-zinc-400 mx-0.5 text-[10px]">+</span>') + subNote + '</span>';
+          if (idx < seps.length) {
+            var sepChar = seps[idx].indexOf('·') !== -1 ? '·' : '/';
+            out += '<span class="text-zinc-300 mx-1">' + sepChar + '</span>';
+          }
+        });
+        return '<div class="flex flex-wrap items-center gap-y-1">' + out + '</div>';
+      }
+
+      function renderItemLeft(item) {
+        if (item.keys) {
+          return renderKeyExpr(item.keys);
+        }
+        return '<code class="cmd-chip">' + escapeHtml(item.cmd) + '</code>';
+      }
+
+      function matchesFilter(item, groupName, sectionTitle) {
+        if (state.onlyNew && !item.isNew) return false;
+        if (state.selectedVersion !== 'all') {
+          if (item.ver !== state.selectedVersion) return false;
+        }
+        if (!state.query) return true;
+        var q = state.query.toLowerCase();
+        var hay = [
+          item.cmd || '',
+          item.keys || '',
+          item.desc || '',
+          item.ver || '',
+          groupName || '',
+          sectionTitle || ''
+        ].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }
+
+      function countAllNewItems() {
+        var total = 0;
+        (state.data.sections || []).forEach(function (sec) {
+          (sec.groups || []).forEach(function (grp) {
+            (grp.items || []).forEach(function (it) {
+              if (it.isNew) total += 1;
+            });
+          });
+        });
+        return total;
+      }
+
+      function renderHeader() {
+        document.getElementById('page-title').textContent = state.data.title || 'Antigravity CLI (agy) 速查表';
+        document.getElementById('version-pill').textContent = state.data.version || '';
+        var secVerEl = document.getElementById('secondary-version-pill');
+        if (state.data.secondaryVersion) {
+          secVerEl.textContent = state.data.secondaryVersion;
+          secVerEl.classList.remove('hidden');
+        } else {
+          secVerEl.classList.add('hidden');
+        }
+        document.getElementById('updated-date').textContent = state.data.updatedAt || '';
+        var dirtyEl = document.getElementById('custom-dirty-indicator');
+        if (state.isCustom) {
+          dirtyEl.classList.remove('hidden');
+        } else {
+          dirtyEl.classList.add('hidden');
+        }
+        var newCount = countAllNewItems();
+        document.getElementById('new-count-badge').textContent = '(' + newCount + ')';
+        var filterNewBtn = document.getElementById('filter-new-btn');
+        if (state.onlyNew) {
+          filterNewBtn.classList.add('active');
+        } else {
+          filterNewBtn.classList.remove('active');
+        }
+      }
+
+      function renderRecentUpdates() {
+        var updates = state.data.recentUpdates || [];
+        var versions = [];
+        updates.forEach(function (u) {
+          if (u.version && versions.indexOf(u.version) === -1) {
+            versions.push(u.version);
+          }
+        });
+
+        var filterBar = document.getElementById('version-filter-bar');
+        var pillsHtml = '<button type="button" data-ver="all" class="ver-pill px-1.5 py-0.5 rounded text-[11px] mono cursor-pointer border ' +
+          (state.selectedVersion === 'all' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400') +
+          '">全部</button>';
+        versions.forEach(function (v) {
+          var active = state.selectedVersion === v;
+          pillsHtml += '<button type="button" data-ver="' + escapeHtml(v) + '" class="ver-pill px-1.5 py-0.5 rounded text-[11px] mono cursor-pointer border ' +
+            (active ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400') +
+            '">' + escapeHtml(v) + '</button>';
+        });
+        filterBar.innerHTML = pillsHtml;
+
+        var bodyEl = document.getElementById('recent-updates-body');
+        var toggleBtn = document.getElementById('toggle-updates-btn');
+        if (!state.updatesExpanded) {
+          bodyEl.classList.add('hidden');
+          toggleBtn.textContent = '展开 (' + updates.length + ') ▼';
+          return;
+        }
+        bodyEl.classList.remove('hidden');
+        toggleBtn.textContent = '收起 ▲';
+
+        var q = state.query.toLowerCase();
+        var filteredUpdates = updates.filter(function (u) {
+          if (state.selectedVersion !== 'all' && u.version !== state.selectedVersion) return false;
+          if (!q) return true;
+          return (u.text + ' ' + u.version + ' ' + (u.date || '')).toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (filteredUpdates.length === 0) {
+          bodyEl.innerHTML = '<div class="text-zinc-400 py-1 col-span-full">暂无匹配的最近更新记录</div>';
+          return;
+        }
+
+        bodyEl.innerHTML = filteredUpdates.map(function (u) {
+          var linkUrl = u.url || state.data.changelogArchiveUrl || 'https://github.com/google-antigravity/antigravity-cli/releases';
+          return (
+            '<div class="flex items-start gap-1.5 leading-snug">' +
+            '<a href="' + escapeHtml(linkUrl) + '" target="_blank" rel="noopener noreferrer" class="shrink-0 mono text-[10.5px] font-medium px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-800 hover:border-zinc-400">' +
+            escapeHtml(u.version) +
+            '</a>' +
+            '<span class="text-zinc-700">' + escapeHtml(u.text) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderCards() {
+        var container = document.getElementById('cards-container');
+        var matchedCount = 0;
+        var html = '';
+
+        (state.data.sections || []).forEach(function (sec) {
+          var groupsHtml = '';
+          (sec.groups || []).forEach(function (grp) {
+            var visibleItems = (grp.items || []).filter(function (it) {
+              return matchesFilter(it, grp.name, sec.title);
+            });
+            if (visibleItems.length === 0) return;
+            matchedCount += visibleItems.length;
+
+            var rowsHtml = visibleItems.map(function (it) {
+              var copyVal = it.copy || it.cmd || it.keys || '';
+              var badges = '';
+              if (it.isNew) {
+                badges += '<span class="badge-new">NEW</span>';
+              }
+              if (it.ver) {
+                badges += '<span class="badge-ver mono">' + escapeHtml(it.ver) + '</span>';
+              }
+              return (
+                '<div class="item-row" data-copy="' + escapeHtml(copyVal) + '" title="点击复制: ' + escapeHtml(copyVal) + '">' +
+                '<div class="item-left">' + renderItemLeft(it) + '</div>' +
+                '<div class="item-right">' + escapeHtml(it.desc) + badges + '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+            groupsHtml += (
+              '<div class="border-t border-zinc-100 first:border-t-0">' +
+              '<div class="px-2.5 py-1 bg-zinc-50/70 text-[11px] font-semibold text-zinc-500 tracking-wide">' +
+              escapeHtml(grp.name) +
+              '</div>' +
+              '<div>' + rowsHtml + '</div>' +
+              '</div>'
+            );
+          });
+
+          if (!groupsHtml) return;
+
+          html += (
+            '<article class="cheat-card">' +
+            '<div class="px-3 py-2 bg-zinc-50 border-b border-zinc-200 flex items-center justify-between gap-2">' +
+            '<h2 class="text-[13px] font-semibold text-zinc-900 m-0">' + escapeHtml(sec.title) + '</h2>' +
+            (sec.docUrl
+              ? '<a href="' + escapeHtml(sec.docUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-500 hover:text-zinc-900 no-print">文档 ↗</a>'
+              : '') +
+            '</div>' +
+            '<div>' + groupsHtml + '</div>' +
+            '</article>'
+          );
+        });
+
+        if (!html) {
+          container.innerHTML = (
+            '<div class="col-span-full bg-white border border-zinc-200 rounded p-8 text-center text-zinc-500">' +
+            '未找到匹配的 CLI 速查条目，请尝试清空搜索词或重置筛选条件。' +
+            '</div>'
+          );
+        } else {
+          container.innerHTML = html;
+        }
+
+        var statusBar = document.getElementById('filter-status-bar');
+        var statusText = document.getElementById('filter-status-text');
+        if (state.query || state.onlyNew || state.selectedVersion !== 'all') {
+          var parts = [];
+          if (state.query) parts.push('关键词“' + state.query + '”');
+          if (state.onlyNew) parts.push('仅看 NEW');
+          if (state.selectedVersion !== 'all') parts.push('版本 ' + state.selectedVersion);
+          statusText.textContent = '当前筛选（' + parts.join(' + ') + '）：共匹配 ' + matchedCount + ' 条速查项';
+          statusBar.classList.remove('hidden');
+        } else {
+          statusBar.classList.add('hidden');
+        }
+      }
+
+      function populateDrawerSelectors() {
+        var secSelect = document.getElementById('item-section-select');
+        var sections = state.data.sections || [];
+        secSelect.innerHTML = sections.map(function (s, idx) {
+          return '<option value="' + idx + '">' + escapeHtml(s.title) + '</option>';
+        }).join('');
+        updateGroupSelector();
+      }
+
+      function updateGroupSelector() {
+        var secIdx = parseInt(document.getElementById('item-section-select').value, 10) || 0;
+        var grpSelect = document.getElementById('item-group-select');
+        var sec = (state.data.sections || [])[secIdx];
+        var groups = (sec && sec.groups) ? sec.groups : [];
+        grpSelect.innerHTML = groups.map(function (g, idx) {
+          return '<option value="' + idx + '">' + escapeHtml(g.name) + '</option>';
+        }).join('');
+      }
+
+      function syncRawJsonEditor() {
+        document.getElementById('raw-json-textarea').value = JSON.stringify(state.data, null, 2);
+        document.getElementById('json-error-msg').textContent = '';
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderRecentUpdates();
+        renderCards();
+      }
+
+      // 事件绑定：搜索框
+      var searchInput = document.getElementById('search-input');
+      var clearSearchBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', function (e) {
+        state.query = e.target.value.trim();
+        if (state.query) {
+          clearSearchBtn.classList.remove('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+        }
+        renderRecentUpdates();
+        renderCards();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        state.query = '';
+        clearSearchBtn.classList.add('hidden');
+        renderRecentUpdates();
+        renderCards();
+      });
+
+      // 全局键盘快捷键：/ 聚焦搜索，Esc 清空或关抽屉
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        var inInput = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (e.key === '/' && !inInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape') {
+          var drawer = document.getElementById('update-drawer');
+          if (!drawer.classList.contains('hidden')) {
+            drawer.classList.add('hidden');
+          } else if (document.activeElement === searchInput && searchInput.value) {
+            searchInput.value = '';
+            state.query = '';
+            clearSearchBtn.classList.add('hidden');
+            renderRecentUpdates();
+            renderCards();
+          }
+        }
+      });
+
+      // 事件绑定：仅看 NEW
+      document.getElementById('filter-new-btn').addEventListener('click', function () {
+        state.onlyNew = !state.onlyNew;
+        renderHeader();
+        renderCards();
+      });
+
+      // 事件绑定：重置筛选
+      document.getElementById('reset-filters-btn').addEventListener('click', function () {
+        state.query = '';
+        state.onlyNew = false;
+        state.selectedVersion = 'all';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderAll();
+      });
+
+      // 事件绑定：最近更新折叠与版本筛选
+      document.getElementById('toggle-updates-btn').addEventListener('click', function () {
+        state.updatesExpanded = !state.updatesExpanded;
+        renderRecentUpdates();
+      });
+
+      document.getElementById('version-filter-bar').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-ver]');
+        if (!btn) return;
+        state.selectedVersion = btn.getAttribute('data-ver');
+        renderRecentUpdates();
+        renderCards();
+      });
+
+      // 事件绑定：卡片条目点击复制
+      document.getElementById('cards-container').addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        var row = e.target.closest('.item-row');
+        if (!row) return;
+        copyText(row.getAttribute('data-copy'));
+      });
+
+      // 事件绑定：打印
+      document.getElementById('print-btn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // 事件绑定：更新维护抽屉开关与标签切换
+      var drawerEl = document.getElementById('update-drawer');
+      function openDrawer() {
+        document.getElementById('rel-version-input').value = '';
+        document.getElementById('rel-date-input').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('item-ver-input').value = state.data.version || '';
+        populateDrawerSelectors();
+        syncRawJsonEditor();
+        state.resetConfirmPending = false;
+        document.getElementById('reset-default-btn').textContent = '恢复初始数据';
+        drawerEl.classList.remove('hidden');
+      }
+
+      document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', function () {
+        drawerEl.classList.add('hidden');
+      });
+      document.getElementById('drawer-backdrop').addEventListener('click', function () {
+        drawerEl.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.drawer-tab-btn').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+          var target = tabBtn.getAttribute('data-tab');
+          document.querySelectorAll('.drawer-tab-btn').forEach(function (b) {
+            var active = b === tabBtn;
+            b.classList.toggle('border-zinc-900', active);
+            b.classList.toggle('text-zinc-900', active);
+            b.classList.toggle('border-transparent', !active);
+            b.classList.toggle('text-zinc-500', !active);
+          });
+          ['release', 'item', 'json'].forEach(function (name) {
+            document.getElementById('tab-panel-' + name).classList.toggle('hidden', name !== target);
+          });
+          if (target === 'json') syncRawJsonEditor();
+        });
+      });
+
+      document.getElementById('item-section-select').addEventListener('change', updateGroupSelector);
+
+      // 提交新版本发布
+      document.getElementById('submit-release-btn').addEventListener('click', function () {
+        var ver = document.getElementById('rel-version-input').value.trim();
+        var date = document.getElementById('rel-date-input').value.trim();
+        var notesRaw = document.getElementById('rel-notes-input').value.trim();
+        var url = document.getElementById('rel-url-input').value.trim() || 'https://github.com/google-antigravity/antigravity-cli/releases';
+        var errEl = document.getElementById('rel-form-error');
+
+        if (!ver || !notesRaw) {
+          errEl.textContent = '请填写新版本号与至少一条更新要点';
+          return;
+        }
+        errEl.textContent = '';
+
+        var lines = notesRaw.split(/\r?\n/).map(function (l) {
+          return l.replace(/^[•\-*]\s*/, '').trim();
+        }).filter(Boolean);
+
+        state.data.version = ver;
+        if (date) state.data.updatedAt = date;
+        if (!Array.isArray(state.data.recentUpdates)) state.data.recentUpdates = [];
+
+        for (var i = lines.length - 1; i >= 0; i--) {
+          state.data.recentUpdates.unshift({
+            version: ver,
+            date: date || state.data.updatedAt,
+            text: lines[i],
+            url: url
+          });
+        }
+
+        state.isCustom = true;
+        persistData();
+        syncRawJsonEditor();
+        renderAll();
+        document.getElementById('rel-notes-input').value = '';
+        showToast('已更新至 ' + ver);
+      });
+
+      // 提交新增速查项
+      document.getElementById('submit-item-btn').addEventListener('click', function () {
+        var secIdx = parseInt(document.getElementById('item-section-select').value, 10) || 0;
+        var grpIdx = parseInt(document.getElementById('item-group-select').value, 10) || 0;
+        var cmd = document.getElementById('item-cmd-input').value.trim();
+        var keys = document.getElementById('item-keys-input').value.trim();
+        var desc = document.getElementById('item-desc-input').value.trim();
+        var isNew = document.getElementById('item-new-checkbox').checked;
+        var ver = document.getElementById('item-ver-input').value.trim();
+        var errEl = document.getElementById('item-form-error');
+
+        if ((!cmd && !keys) || !desc) {
+          errEl.textContent = '请填写命令/快捷键以及功能说明';
+          return;
+        }
+        errEl.textContent = '';
+
+        var newItem = { desc: desc };
+        if (keys) {
+          newItem.keys = keys;
+          newItem.copy = keys;
+        } else {
+          newItem.cmd = cmd;
+          newItem.copy = cmd;
+        }
+        if (isNew) newItem.isNew = true;
+        if (ver) newItem.ver = ver;
+
+        var targetGroup = state.data.sections[secIdx].groups[grpIdx];
+        targetGroup.items.unshift(newItem);
+
+        state.isCustom = true;
+        persistData();
+        syncRawJsonEditor();
+        renderAll();
+
+        document.getElementById('item-cmd-input').value = '';
+        document.getElementById('item-keys-input').value = '';
+        document.getElementById('item-desc-input').value = '';
+        showToast('已添加新速查条目');
+      });
+
+      // 保存 JSON 编辑
+      document.getElementById('save-json-btn').addEventListener('click', function () {
+        var raw = document.getElementById('raw-json-textarea').value;
+        var errEl = document.getElementById('json-error-msg');
+        try {
+          var parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.sections)) {
+            errEl.textContent = 'JSON 结构需包含 sections 数组';
+            return;
+          }
+          errEl.textContent = '';
+          state.data = parsed;
+          state.isCustom = true;
+          persistData();
+          populateDrawerSelectors();
+          renderAll();
+          showToast('JSON 数据已保存并生效');
+        } catch (e) {
+          errEl.textContent = 'JSON 语法错误: ' + e.message;
+        }
+      });
+
+      // 导入 JSON 文件
+      document.getElementById('import-json-input').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(String(ev.target.result || ''));
+            if (!parsed || !Array.isArray(parsed.sections)) {
+              document.getElementById('json-error-msg').textContent = '导入失败：缺少 sections 数组';
+              return;
+            }
+            state.data = parsed;
+            state.isCustom = true;
+            persistData();
+            syncRawJsonEditor();
+            populateDrawerSelectors();
+            renderAll();
+            showToast('已成功导入 JSON 数据');
+          } catch (err) {
+            document.getElementById('json-error-msg').textContent = '导入 JSON 解析失败: ' + err.message;
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      function triggerDownload(filename, mime, content) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      // 导出 JSON
+      document.getElementById('export-json-btn').addEventListener('click', function () {
+        var fname = 'antigravity-cli-cheatsheet-' + (state.data.version || 'latest') + '.json';
+        triggerDownload(fname, 'application/json;charset=utf-8', JSON.stringify(state.data, null, 2));
+        showToast('已导出 ' + fname);
+      });
+
+      // 导出最新完整单文件 HTML（将最新 state.data 写回 #default-cheatsheet-data）
+      document.getElementById('export-html-btn').addEventListener('click', function () {
+        var clone = document.documentElement.cloneNode(true);
+        var scriptEl = clone.querySelector('#default-cheatsheet-data');
+        if (scriptEl) {
+          scriptEl.textContent = '\n' + JSON.stringify(state.data, null, 2) + '\n  ';
+        }
+        var clonedDrawer = clone.querySelector('#update-drawer');
+        if (clonedDrawer) clonedDrawer.classList.add('hidden');
+        var clonedToast = clone.querySelector('#copy-toast');
+        if (clonedToast) clonedToast.classList.add('hidden');
+        var htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        var fname = 'antigravity_cli_cheatsheet_' + (state.data.version || 'updated').replace(/[^a-zA-Z0-9._-]/g, '_') + '.html';
+        triggerDownload(fname, 'text/html;charset=utf-8', htmlContent);
+        showToast('已导出独立网页 ' + fname);
+      });
+
+      // 恢复默认数据（两步内联确认，不使用 confirm 弹窗）
+      document.getElementById('reset-default-btn').addEventListener('click', function () {
+        var btn = document.getElementById('reset-default-btn');
+        if (!state.resetConfirmPending) {
+          state.resetConfirmPending = true;
+          btn.textContent = '再次点击确认重置';
+          return;
+        }
+        state.resetConfirmPending = false;
+        btn.textContent = '恢复初始数据';
+        state.data = cloneObj(DEFAULT_DATA);
+        state.isCustom = false;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        syncRawJsonEditor();
+        populateDrawerSelectors();
+        renderAll();
+        showToast('已恢复默认基准数据');
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
